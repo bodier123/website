@@ -1,0 +1,22 @@
+name: Publish website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Trigger infrastructure pipeline
+        env:
+          GH_TOKEN: ${{ secrets.INFRA_DEPLOY_TOKEN }}
+        run: |
+          gh workflow run deploy.yml \
+            --repo bodier123/website-infra \
+            --ref main \
+            -f website_ref="$GITHUB_SHA"
